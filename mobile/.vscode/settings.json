@@ -1,0 +1,9 @@
+{
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "never",
+    "source.organizeImports": "never",
+    "source.sortMembers": "explicit"
+  },
+  "cSpell.words": ["Acessar"]
+}

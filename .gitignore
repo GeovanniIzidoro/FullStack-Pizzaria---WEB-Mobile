@@ -1,5 +1,15 @@
-node_modules
-# Keep environment variables out of version control
-.env
+# Dependências
+**/node_modules/
 
-/src/generated/prisma
+# Next.js
+**/.next/
+
+# Expo
+**/.expo/
+
+# Variáveis de ambiente
+**/.env
+**/.env.local
+
+# Logs
+*.log
