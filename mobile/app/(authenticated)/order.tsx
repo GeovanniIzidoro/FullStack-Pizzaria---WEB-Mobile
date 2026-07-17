@@ -1,17 +1,19 @@
+import { Select } from "@/components/Select";
 import { colors, fontSize, spacing } from "@/constants/theme";
 import api from "@/services/api";
 import { Category } from "@/types";
+import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import {
   ActivityIndicator,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Ionicons from "@expo/vector-icons/Ionicons";
 
 export default function Order() {
   const router = useRouter();
@@ -22,24 +24,24 @@ export default function Order() {
   }>();
 
   const [categories, setCategories] = useState<Category[]>([]);
+  const [selectedCategory, setSelectedCategory] = useState("");
 
   const [loadingCategories, setLoadingCategories] = useState(true);
+  const loadCategories = useCallback(async () => {
+    try {
+      const response = await api.get<Category[]>("/category");
+      console.log(response.data);
+      setCategories(response.data);
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setLoadingCategories(false);
+    }
+  }, []);
 
   useEffect(() => {
-    async function loadDataCategories() {
-      try {
-        const response = await api.get<Category[]>("/category");
-        console.log(response.data);
-        setCategories(response.data);
-      } catch (err) {
-        console.log(err);
-      } finally {
-        setLoadingCategories(false);
-      }
-    }
-
-    loadDataCategories();
-  }, []);
+    loadCategories();
+  }, [loadCategories]);
 
   if (loadingCategories) {
     return (
@@ -60,6 +62,19 @@ export default function Order() {
           </Pressable>
         </View>
       </View>
+
+      <ScrollView style={styles.scrollContent}>
+        <Select
+          label="Categorias"
+          placeholder="Selecione a categoria..."
+          options={categories.map((category) => ({
+            label: category.name,
+            value: category.id,
+          }))}
+          selectedValue={selectedCategory}
+          onValueChange={setSelectedCategory}
+        />
+      </ScrollView>
     </View>
   );
 }
@@ -96,5 +111,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.red,
     padding: spacing.sm,
     borderRadius: 8,
+  },
+  scrollContent: {
+    padding: spacing.lg,
   },
 });
