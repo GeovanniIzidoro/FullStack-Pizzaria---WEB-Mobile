@@ -5,7 +5,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import api from "@/services/api";
 import { Order } from "@/types";
 import { useRouter } from "expo-router";
-import { StatusBar } from "react-native";
+import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
 import {
   Alert,
@@ -66,7 +66,7 @@ export default function Dashboard() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.background} />
+      <StatusBar style="light" />
 
       <KeyboardAvoidingView
         style={styles.keyboardContainer}
@@ -77,7 +77,7 @@ export default function Dashboard() {
           keyboardShouldPersistTaps="handled"
         >
           <View style={[styles.header, { paddingTop: insets.top + 24 }]}>
-            <TouchableOpacity style={styles.signoutButton}>
+            <TouchableOpacity style={styles.signoutButton} onPress={signOut}>
               <Text style={styles.signoutText}>Sair</Text>
             </TouchableOpacity>
           </View>
@@ -85,7 +85,7 @@ export default function Dashboard() {
           <View style={styles.content}>
             <View style={styles.logoContainer}>
               <Text style={styles.logoText}>
-                Sujeito<Text style={styles.logoBrand}>Pizzaria</Text>
+                Pizzaria<Text style={styles.logoBrand}>Control</Text>
               </Text>
             </View>
 
@@ -99,7 +99,11 @@ export default function Dashboard() {
               keyboardType="numeric"
             />
 
-            <Button title="Abrir mesa" onPress={handleOpenTable} />
+            <Button
+              title="Abrir mesa"
+              onPress={handleOpenTable}
+              disabled={loading}
+            />
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

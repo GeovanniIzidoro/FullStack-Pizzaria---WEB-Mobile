@@ -12,6 +12,6 @@
  * - Mac/Linux: Execute 'ifconfig' ou 'ip addr' no terminal
  */
 export const API_CONFIG = {
-  BASE_URL: "http://172.28.80.1:3333", // <- AQUI O IP DA MAQUINA
+  BASE_URL: "http://172.18.80.1:3333", // <- AQUI O IP DA MAQUINA
   TIMEOUT: 12000, // 12 segundos
 };
